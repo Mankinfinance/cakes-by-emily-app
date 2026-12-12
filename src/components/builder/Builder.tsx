@@ -572,6 +572,9 @@ export function Builder({ items, settings, today, cancelled }: Props) {
               finish={config.finish}
               decorations={config.decorations}
               topperText={config.topperText}
+              flavour={config.flavour || undefined}
+              extras={config.extras}
+              addons={config.addons ?? []}
               className="mx-auto w-full max-w-[260px]"
             />
             <p className="mt-2 text-center text-xs text-muted">Illustration only. Emily will confirm the final design.</p>

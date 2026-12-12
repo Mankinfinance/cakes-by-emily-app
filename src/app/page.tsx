@@ -47,6 +47,7 @@ export default async function Home() {
               finish="fin-drip"
               decorations={["dec-fresh-flowers", "dec-topper", "dec-gold-leaf"]}
               topperText="Happy Birthday"
+              flavour="fl-red-velvet"
               className="w-full"
             />
           </div>
