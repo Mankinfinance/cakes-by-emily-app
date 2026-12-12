@@ -93,7 +93,7 @@ export function BookingForm({ sessionId, unitCents, maxSeats, isSip, discount, c
       {isSip && (
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" className="mt-1" checked={adult} onChange={(e) => setAdult(e.target.checked)} data-testid="class-adult" />
-          <span>Everyone in this booking is 18 or over. This is a BYO drinks class: please drink responsibly.</span>
+          <span>Everyone in this booking is 18 or over. Wine is served at this class: please drink responsibly.</span>
         </label>
       )}
       <label className="flex items-start gap-2 text-sm">

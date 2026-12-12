@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { BUSINESS } from "@/lib/config";
+import { LogoMark, Wordmark } from "@/components/Logo";
 import { testAuthBypassEnabled } from "@/lib/test-mode";
 import { LoginForm } from "./LoginForm";
 
@@ -12,8 +13,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
   const testMode = testAuthBypassEnabled();
   return (
     <main className="mx-auto w-full max-w-sm flex-1 px-4 py-16">
-      <h1 className="font-serif text-3xl">{BUSINESS.name}</h1>
-      <p className="mt-1 text-muted">Emily&apos;s admin</p>
+      <div className="flex flex-col items-center text-center">
+        <LogoMark size={88} />
+        <h1 className="mt-4" aria-label={BUSINESS.name}>
+          <Wordmark size="md" />
+        </h1>
+        <p className="mt-3 text-muted">Emily&apos;s admin</p>
+      </div>
       {error === "not-allowed" && (
         <p className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm" role="alert">
           That account does not have admin access.

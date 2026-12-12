@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { BUSINESS } from "@/lib/config";
+import { LogoMark } from "@/components/Logo";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
@@ -13,8 +14,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     <div className="flex min-h-full flex-1 flex-col">
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <Link href="/admin" className="font-serif text-lg">
-            {BUSINESS.name} <span className="text-sm text-muted">admin</span>
+          <Link href="/admin" className="flex items-center gap-2 font-serif text-lg" aria-label={`${BUSINESS.name} admin`}>
+            <LogoMark size={32} />
+            Layered <span className="font-sans text-sm text-muted">admin</span>
           </Link>
           <nav className="flex flex-wrap items-center gap-1 text-sm">
             <Link className="rounded-full px-3 py-1.5 hover:bg-blush" href="/admin">

@@ -479,7 +479,7 @@ export function classTicketEmail(b: ClassBooking, s: ClassSession, t: ClassType,
     ...render(
       [
         `Hi ${b.contactName.split(" ")[0]}, you're booked in! ${b.seats} ${b.seats === 1 ? "seat" : "seats"} for ${t.name} on ${sessionWhen(s)} in ${BUSINESS.suburb}.`,
-        t.isSip ? "Everything is supplied. Bring your drinks of choice (BYO, 18+)." : "Everything is supplied.",
+        t.isSip ? "Everything is supplied, including a glass of wine (18+)." : "Everything is supplied.",
         "Your ticket and an \"add to calendar\" link are on your booking page.",
       ],
       { href: link, label: "View your ticket" },
@@ -507,7 +507,7 @@ export function classReminderEmail(b: ClassBooking, s: ClassSession, t: ClassTyp
       [
         `Hi ${b.contactName.split(" ")[0]}, your class is on ${sessionWhen(s)}. Please arrive 10 minutes early.`,
         details,
-        t.isSip ? "Bring your drinks of choice (BYO) and a bag to carry your cake home." : "Bring a bag to carry your treats home.",
+        t.isSip ? "Just bring yourself and a bag to carry your cake home." : "Bring a bag to carry your treats home.",
       ],
       { href: link, label: "View your ticket" },
     ),

@@ -132,7 +132,7 @@ export function termsDocument(s: LegalSettings, c: LegalContext): LegalDocument 
           `Class seats are paid in full when booking. Private group bookings need a deposit of ${formatAud(c.privateDepositCents)}${c.kidsDepositCents != null ? ` (${formatAud(c.kidsDepositCents)} for kids' parties)` : ""}, with the balance shared between guests or paid by the organiser by ${days(s.splitDueDays)} before the class.`,
           `Cancelling a class booking: ${days(s.classFullRefundDays)} or more before, full refund;${classCreditTo >= s.classCreditDays ? ` ${s.classCreditDays} to ${days(classCreditTo)} before, credit;` : ""} less than ${days(s.classCreditDays)} before, no refund.`,
           `A class needs at least ${c.classMinGuests} guests to run. If we cancel a class, you will get a full refund, including any credit or pass used.`,
-          "Adult Cake & Sip classes are BYO drinks, for guests aged 18 and over. Please drink responsibly. We may refuse service to anyone who is intoxicated. [Emily to confirm BYO arrangements meet any local requirements.]",
+          "Adult Cake & Sip classes include wine and are for guests aged 18 and over. Please drink responsibly. We may refuse service to anyone who is intoxicated. [Emily to confirm the liquor licensing requirements for serving wine at classes.]",
           "Children in kids' classes must be accompanied by a parent or guardian, who stays for the class.",
         ],
       },

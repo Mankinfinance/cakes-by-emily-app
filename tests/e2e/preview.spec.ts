@@ -83,3 +83,52 @@ test("pages say Camden, never the street or Grasmere", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("footer")).toContainText("Camden");
 });
+
+test("the tiered monogram logo appears in the header, hero and footer", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("header-logo").getByTestId("logo-mark")).toBeVisible();
+  await expect(page.getByTestId("header-logo").getByTestId("wordmark")).toContainText("Layered");
+  await expect(page.getByTestId("hero").getByTestId("logo-mark").first()).toBeAttached();
+  await expect(page.getByTestId("footer-logo").getByTestId("logo-mark")).toBeVisible();
+  await expect(page.getByTestId("footer-logo")).toContainText("cakes by emily");
+  // The monogram carries an E for Emily.
+  await expect(page.getByTestId("header-logo").locator("text").first()).toHaveText("E");
+  // The favicon is the logo icon.
+  const icon = await request.get("/icon.svg");
+  expect(icon.status()).toBe(200);
+  expect(await icon.text()).toContain("#B4506E");
+  // No sideways scroll on a phone.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("the gallery shows Emily's cakes, filters and opens a close-up", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("home-gallery").locator("img")).toHaveCount(8);
+  await expect(page.getByTestId("home-boxes").locator("img")).toHaveCount(1);
+  await page.getByTestId("see-gallery").click();
+  await expect(page).toHaveURL(/\/cakes$/);
+  await expect(page.getByTestId("gallery-item")).toHaveCount(21);
+  await page.getByTestId("filter-Treats").click();
+  await expect(page.getByTestId("gallery-item")).toHaveCount(4);
+  await page.getByTestId("gallery-item").first().click();
+  await expect(page.getByTestId("gallery-viewer")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("gallery-viewer")).toHaveCount(0);
+  // Every photo loads.
+  await page.getByTestId("filter-All").click();
+  const broken = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll("img")];
+    await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+    return imgs.filter((i) => i.naturalWidth === 0).length;
+  });
+  expect(broken).toBe(0);
+});
+
+test("seasonal boxes show a photo", async ({ page }) => {
+  await page.goto("/boxes");
+  const photos = page.getByTestId("box-photo");
+  if ((await page.getByTestId("boxes").count()) > 0) await expect(photos.first()).toBeVisible();
+});

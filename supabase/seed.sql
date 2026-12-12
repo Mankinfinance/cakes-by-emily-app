@@ -69,14 +69,14 @@ insert into public.corporate_packages (id, product, name, quantity, price_cents,
 on conflict (id) do nothing;
 
 insert into public.class_types (id, name, description, level, price_cents, duration_minutes, default_seats, min_guests, is_sip, age_note, visible, sort) values
-  ('class-florals', 'Cake and Sip: Buttercream Florals', 'Pipe buttercream flowers and decorate a 6 inch cake to take home. BYO drinks. [Sample]', 'Beginner', 9500, 150, 8, 4, true, '18+', true, 10),
-  ('class-drip', 'Cake and Sip: Drip Cakes', 'Master the perfect drip and stack your toppings. BYO drinks. [Sample]', 'Intermediate', 9500, 150, 8, 4, true, '18+', true, 20),
-  ('class-kids', 'Kids'' Cupcake Class', 'Decorate six cupcakes with buttercream and sprinkles. A parent or guardian stays. [Sample]', 'All levels', 5500, 90, 8, 4, false, 'Ages 6 to 12', true, 30)
+  ('class-florals', 'Cake and Sip: Buttercream Florals', 'Pipe buttercream flowers and decorate a 6 inch cake to take home. A glass of wine on us.', 'Beginner', 9500, 150, 8, 4, true, '18+', true, 10),
+  ('class-drip', 'Cake and Sip: Drip Cakes', 'Master the perfect drip and stack your toppings. A glass of wine on us.', 'Intermediate', 9500, 150, 8, 4, true, '18+', true, 20),
+  ('class-kids', 'Kids'' Cupcake Class', 'Decorate six cupcakes with buttercream and sprinkles. A parent or guardian stays.', 'All levels', 5500, 90, 8, 4, false, 'Ages 6 to 12', true, 30)
 on conflict (id) do nothing;
 
 -- Phase 2: sample seasonal boxes.
 insert into public.seasonal_boxes (id, name, description, price_cents, cap, opens_on, closes_on, pickup_from, pickup_to, visible, sort) values
-  ('b0000000-0000-4000-8000-000000000001', 'Christmas cookie box', '12 hand-iced Christmas cookies in a gift box. [Sample]', 4500, 40, '2026-11-01', '2026-12-14', '2026-12-18', '2026-12-23', true, 10),
-  ('b0000000-0000-4000-8000-000000000002', 'Teacher gift box', '6 iced cookies and a thank-you tag for the end of the school year. [Sample]', 3800, 30, '2026-11-01', '2026-12-07', '2026-12-10', '2026-12-17', true, 20),
-  ('b0000000-0000-4000-8000-000000000003', 'Mother''s Day box', 'Cupcakes, cookies and a mini cake for Mum. [Sample]', 6500, 25, '2027-04-01', '2027-05-03', '2027-05-07', '2027-05-09', true, 30)
+  ('b0000000-0000-4000-8000-000000000001', 'Christmas cookie box', '12 hand-iced Christmas cookies in a gift box.', 4500, 40, '2026-11-01', '2026-12-14', '2026-12-18', '2026-12-23', true, 10),
+  ('b0000000-0000-4000-8000-000000000002', 'Teacher gift box', '6 iced cookies and a thank-you tag for the end of the school year.', 3800, 30, '2026-11-01', '2026-12-07', '2026-12-10', '2026-12-17', true, 20),
+  ('b0000000-0000-4000-8000-000000000003', 'Mother''s Day box', 'Cupcakes, cookies and a mini cake for Mum.', 6500, 25, '2027-04-01', '2027-05-03', '2027-05-07', '2027-05-09', true, 30)
 on conflict (id) do nothing;

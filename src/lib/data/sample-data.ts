@@ -168,7 +168,7 @@ export const SAMPLE_CLASS_TYPES: ClassType[] = [
   {
     id: "class-florals",
     name: "Cake and Sip: Buttercream Florals",
-    description: "Pipe buttercream flowers and decorate a 6 inch cake to take home. BYO drinks. [Sample]",
+    description: "Pipe buttercream flowers and decorate a 6 inch cake to take home. A glass of wine on us.",
     level: "Beginner",
     priceCents: 9500,
     durationMinutes: 150,
@@ -182,7 +182,7 @@ export const SAMPLE_CLASS_TYPES: ClassType[] = [
   {
     id: "class-drip",
     name: "Cake and Sip: Drip Cakes",
-    description: "Master the perfect drip and stack your toppings. BYO drinks. [Sample]",
+    description: "Master the perfect drip and stack your toppings. A glass of wine on us.",
     level: "Intermediate",
     priceCents: 9500,
     durationMinutes: 150,
@@ -196,7 +196,7 @@ export const SAMPLE_CLASS_TYPES: ClassType[] = [
   {
     id: "class-kids",
     name: "Kids' Cupcake Class",
-    description: "Decorate six cupcakes with buttercream and sprinkles. A parent or guardian stays. [Sample]",
+    description: "Decorate six cupcakes with buttercream and sprinkles. A parent or guardian stays.",
     level: "All levels",
     priceCents: 5500,
     durationMinutes: 90,
@@ -214,7 +214,7 @@ export const SAMPLE_BOXES: SeasonalBox[] = [
   {
     id: "b0000000-0000-4000-8000-000000000001",
     name: "Christmas cookie box",
-    description: "12 hand-iced Christmas cookies in a gift box. [Sample]",
+    description: "12 hand-iced Christmas cookies in a gift box.",
     priceCents: 4500,
     cap: 40,
     sold: 0,
@@ -229,7 +229,7 @@ export const SAMPLE_BOXES: SeasonalBox[] = [
   {
     id: "b0000000-0000-4000-8000-000000000002",
     name: "Teacher gift box",
-    description: "6 iced cookies and a thank-you tag for the end of the school year. [Sample]",
+    description: "6 iced cookies and a thank-you tag for the end of the school year.",
     priceCents: 3800,
     cap: 30,
     sold: 0,
@@ -244,7 +244,7 @@ export const SAMPLE_BOXES: SeasonalBox[] = [
   {
     id: "b0000000-0000-4000-8000-000000000003",
     name: "Mother's Day box",
-    description: "Cupcakes, cookies and a mini cake for Mum. [Sample]",
+    description: "Cupcakes, cookies and a mini cake for Mum.",
     priceCents: 6500,
     cap: 25,
     sold: 0,
