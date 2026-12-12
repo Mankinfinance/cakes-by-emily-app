@@ -142,6 +142,23 @@ export function CalendarPanel(p: Props) {
           >
             Sync now
           </button>
+          {p.googleUrlSaved && (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              disabled={pending}
+              data-testid="stop-google"
+              onClick={() =>
+                start(async () => {
+                  if (!confirm("Stop syncing? The days copied from Google Calendar will open again.")) return;
+                  const r = await saveGoogleCalendarAction({ url: "", keywords: kws });
+                  setMessage(r.ok ? { ok: true, text: "Stopped syncing. Days from Google Calendar have been removed." } : { ok: false, text: r.error });
+                })
+              }
+            >
+              Stop syncing
+            </button>
+          )}
         </div>
         <p className="text-sm text-muted" data-testid="sync-status">
           {p.lastSyncAt ? `Last synced ${when(p.lastSyncAt)}: ${p.lastSyncCount} busy day(s) blocked.` : "Not synced yet."}

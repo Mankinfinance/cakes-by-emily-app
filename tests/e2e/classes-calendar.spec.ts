@@ -161,5 +161,13 @@ test.describe.serial("classes and Google Calendar", () => {
     const avail = await (await page.request.get(`/api/availability?month=${month}`)).json();
     const d = avail.days.find((x: { date: string }) => x.date === day);
     expect(d.bookable).toBe(false);
+
+    // Stop syncing opens those days again (and leaves the shared test data clean).
+    await page.goto("/admin/calendar");
+    page.once("dialog", (dlg) => dlg.accept());
+    await page.getByTestId("stop-google").click();
+    await expect(page.getByTestId("calendar-message")).toContainText("Stopped syncing");
+    const after = await (await page.request.get(`/api/availability?month=${month}`)).json();
+    expect(after.days.find((x: { date: string }) => x.date === day).state).not.toBe("day_off");
   });
 });

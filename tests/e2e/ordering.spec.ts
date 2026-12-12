@@ -153,6 +153,7 @@ test.describe.serial("ordering and admin", () => {
   test("hiding an item removes it from the builder, and the last size can't be hidden", async ({ page }) => {
     await page.request.post("/api/test-login");
     await page.goto("/admin/catalogue");
+    await page.waitForLoadState("networkidle"); // let the editor finish loading before clicking
     await page.getByTestId("visible-fl-chocolate").uncheck();
     await expect(page.getByTestId("item-fl-chocolate")).toContainText("Hidden");
 
