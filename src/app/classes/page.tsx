@@ -25,7 +25,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
         <h1 className="font-serif text-3xl">Cake and Sip classes</h1>
         <p className="mt-1 text-muted">
-          Small, relaxed classes in Emily&apos;s {BUSINESS.suburb} studio (address sent with your confirmed booking). Everything is supplied. Book {settings.groupDiscountMinSeats} or more seats and save {settings.groupDiscountPercent}%. Prices are samples.
+          Small, relaxed classes in Emily&apos;s {BUSINESS.suburb} studio (address sent with your confirmed booking). Everything is supplied. Book {settings.groupDiscountMinSeats} or more seats and save {settings.groupDiscountPercent}%.
         </p>
         {cancelled === "1" && <p className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm">Payment was cancelled, so nothing was booked.</p>}
         <div className="mt-6 grid gap-6 md:grid-cols-3">
