@@ -36,7 +36,7 @@ async function noSideScroll(page: Page) {
 test.describe.serial("ordering and admin", () => {
   test("customer designs a cake, pays the deposit and sees the tracker", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Layered");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("designed by you");
     await page.getByRole("link", { name: "Design your cake" }).first().click();
     await expect(page).toHaveURL(/\/order$/);
 

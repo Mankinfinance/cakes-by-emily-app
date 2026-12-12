@@ -4,7 +4,7 @@ import { getRepo } from "@/lib/data";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { BUSINESS } from "@/lib/config";
 import Image from "next/image";
-import { GoldOrnament, LogoMark, TierStripe } from "@/components/Logo";
+import { GoldOrnament, LogoMark, TierStripe, Wordmark } from "@/components/Logo";
 import { GALLERY, galleryPhoto } from "@/lib/gallery";
 
 const steps = [
@@ -32,15 +32,11 @@ export default async function Home() {
         <section className="relative overflow-hidden" data-testid="hero">
           <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-12 sm:py-20 md:grid-cols-[1.1fr_0.9fr]">
             <div className="flex flex-col items-center text-center md:items-start md:text-left">
-              <LogoMark size={96} title="Layered by Cakes by Emily logo" className="md:hidden" />
-              <p className="eyebrow mt-4 md:mt-0">Custom celebration cakes · {BUSINESS.suburb}</p>
-              <h1 className="mt-3 font-serif text-5xl leading-[1.05] sm:text-6xl">
-                Layered
-                <span className="mt-2 block font-sans text-base tracking-[0.4em] text-rose">cakes by emily</span>
-              </h1>
+              <p className="eyebrow">Custom celebration cakes · {BUSINESS.suburb}</p>
+              <h1 className="mt-3 font-serif text-4xl leading-[1.1] sm:text-5xl">Custom celebration cakes, designed by you</h1>
               <GoldOrnament className="mt-5 md:justify-start" />
               <p className="mt-5 max-w-md text-lg text-muted">
-                Custom celebration cakes, designed by you. Birthdays, first birthdays, baby showers, baptisms, engagements and more. Design your
+                Birthdays, first birthdays, baby showers, baptisms, engagements and more. Design your
                 cake, see the price straight away and book your pickup time in a few minutes.
               </p>
               <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -52,23 +48,10 @@ export default async function Home() {
                 </a>
               </div>
             </div>
-            <div className="relative mx-auto w-full max-w-sm pb-8 pl-8" data-testid="hero-photos">
-              <div className="absolute right-0 top-0 h-[calc(100%-2rem)] w-[calc(100%-2rem)] translate-x-3 -translate-y-3 rounded-t-full rounded-b-3xl border border-gold-bright/60" aria-hidden="true" />
-              <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-3xl shadow-[0_30px_60px_-30px_rgb(46_32_39/0.45)]">
-                <Image
-                  src={galleryPhoto("naked-berries")}
-                  alt="Naked layer cake with fresh strawberries, roses and a gold Happy Birthday topper"
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 352px, 90vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute bottom-0 left-0 h-32 w-32 overflow-hidden rounded-full border-4 border-paper shadow-lg sm:h-36 sm:w-36">
-                <Image src={galleryPhoto("thirty-gold")} alt="Black and gold drip cake" fill sizes="144px" className="object-cover" />
-              </div>
-              <div className="absolute -right-2 bottom-12 hidden rounded-full bg-paper p-1.5 shadow-md md:block">
-                <LogoMark size={64} title="Layered by Cakes by Emily logo" />
+            <div className="order-first mx-auto w-full max-w-sm md:order-none" data-testid="hero-logo">
+              <div className="flex flex-col items-center gap-5 rounded-[2rem] bg-plum px-8 py-12 text-center shadow-[0_40px_80px_-40px_rgb(46_32_39/0.6)] sm:py-14">
+                <LogoMark size={150} tone="dark" title="Layered by Cakes by Emily logo" />
+                <Wordmark tone="dark" size="lg" />
               </div>
             </div>
           </div>

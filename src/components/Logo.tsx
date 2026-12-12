@@ -49,9 +49,9 @@ interface WordmarkProps {
 }
 
 const WORD_SIZES = {
-  sm: { word: "text-2xl", sub: "text-[9px] tracking-[0.32em]" },
-  md: { word: "text-4xl", sub: "text-[11px] tracking-[0.36em]" },
-  lg: { word: "text-6xl sm:text-7xl", sub: "text-xs sm:text-sm tracking-[0.4em]" },
+  sm: { word: "text-2xl", sub: "mt-1 text-[9px] tracking-[0.32em]" },
+  md: { word: "text-4xl", sub: "mt-2 text-[11px] tracking-[0.36em]" },
+  lg: { word: "text-6xl sm:text-7xl", sub: "mt-4 text-xs sm:text-sm tracking-[0.4em]" },
 };
 
 export function Wordmark({ tone = "light", size = "sm", className = "" }: WordmarkProps) {
@@ -59,7 +59,7 @@ export function Wordmark({ tone = "light", size = "sm", className = "" }: Wordma
   return (
     <span className={`inline-flex flex-col items-center leading-none ${className}`} data-testid="wordmark">
       <span className={`font-serif ${s.word} ${tone === "dark" ? "text-paper" : "text-plum"}`}>Layered</span>
-      <span className={`mt-1 pl-[0.36em] ${s.sub} ${tone === "dark" ? "text-blush-logo" : "text-rose"}`}>cakes by emily</span>
+      <span className={`pl-[0.36em] ${s.sub} ${tone === "dark" ? "text-blush-logo" : "text-rose"}`}>cakes by emily</span>
     </span>
   );
 }
