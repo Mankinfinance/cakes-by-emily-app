@@ -9,6 +9,7 @@ import { balanceOwing } from "../domain/pricing";
 import { STAGE_MESSAGES, stageLabel } from "../domain/stages";
 import type {
   BoxOrder,
+  ClassInterest,
   CancellationRecord,
   ClassBooking,
   ClassPass,
@@ -428,7 +429,7 @@ export function standReturnEmail(o: Order, link: string): Email {
     subject: "Reminder: please return the cake stand",
     ...render(
       [
-        `Hi ${firstName(o)}, I hope the celebration was wonderful! Just a reminder to drop the cake stand back to Grasmere so I can refund your bond.`,
+        `Hi ${firstName(o)}, I hope the celebration was wonderful! Just a reminder to drop the cake stand back to me so I can refund your bond.`,
         "Reply to this email to arrange a time.",
       ],
       { href: link, label: "View your order" },
@@ -479,7 +480,7 @@ export function classTicketEmail(b: ClassBooking, s: ClassSession, t: ClassType,
     ...render(
       [
         `Hi ${b.contactName.split(" ")[0]}, you're booked in! ${b.seats} ${b.seats === 1 ? "seat" : "seats"} for ${t.name} on ${sessionWhen(s)} in ${BUSINESS.suburb}.`,
-        t.isSip ? "Everything is supplied. Bring your drinks of choice (BYO, 18+)." : "Everything is supplied.",
+        t.isSip ? "Everything is supplied, including a glass of wine (18+)." : "Everything is supplied.",
         "Your ticket and an \"add to calendar\" link are on your booking page.",
       ],
       { href: link, label: "View your ticket" },
@@ -507,7 +508,7 @@ export function classReminderEmail(b: ClassBooking, s: ClassSession, t: ClassTyp
       [
         `Hi ${b.contactName.split(" ")[0]}, your class is on ${sessionWhen(s)}. Please arrive 10 minutes early.`,
         details,
-        t.isSip ? "Bring your drinks of choice (BYO) and a bag to carry your cake home." : "Bring a bag to carry your treats home.",
+        t.isSip ? "Just bring yourself and a bag to carry your cake home." : "Bring a bag to carry your treats home.",
       ],
       { href: link, label: "View your ticket" },
     ),
@@ -841,5 +842,45 @@ export function setupTestEmail(to: string, siteHost: string): Email {
       `This is a test email from the setup page at ${siteHost}.`,
       "If you can read this, Resend is working and order emails will reach you.",
     ]),
+  };
+}
+
+export function classInterestReceivedEmail(i: ClassInterest, t: ClassType): Email {
+  return {
+    to: i.email,
+    subject: `You're on the list for ${t.name}`,
+    ...render([
+      `Hi ${i.name.split(" ")[0]}, thanks for your interest in ${t.name}!`,
+      "There are no dates on the calendar for it yet. As soon as I add one, you'll get an email with a link to book before anyone else hears about it.",
+    ]),
+  };
+}
+
+export function classInterestAlertEmail(i: ClassInterest, t: ClassType, waiting: number, adminLink: string, to: string): Email {
+  return {
+    to,
+    subject: `Interest in ${t.name} (${waiting} waiting)`,
+    ...render(
+      [
+        `${i.name} would like ${i.seats} seat${i.seats === 1 ? "" : "s"} in ${t.name}.`,
+        i.preferred ? `Preferred times: ${i.preferred}` : "",
+        `${waiting} ${waiting === 1 ? "person is" : "people are"} now waiting for a date for this class.`,
+      ].filter(Boolean),
+      { href: adminLink, label: "Open classes" },
+    ),
+  };
+}
+
+export function classDateOpenEmail(i: ClassInterest, t: ClassType, s: ClassSession, link: string): Email {
+  return {
+    to: i.email,
+    subject: `A date is open: ${t.name}`,
+    ...render(
+      [
+        `Hi ${i.name.split(" ")[0]}, you asked to hear when ${t.name} had a date. It's on ${sessionWhen(s)}.`,
+        `Seats are limited to ${s.seats}, so book soon if you'd like to come.`,
+      ],
+      { href: link, label: "Book your seats" },
+    ),
   };
 }

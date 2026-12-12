@@ -17,6 +17,7 @@ import {
   type Settings,
 } from "@/lib/domain/types";
 import { clashesWith, emptyConfig, sanitizeConfig } from "@/lib/domain/visibility";
+import { BUSINESS } from "@/lib/config";
 import { Calendar, type DayInfo } from "./Calendar";
 
 interface Props {
@@ -454,6 +455,7 @@ export function Builder({ items, settings, today, cancelled }: Props) {
                 <p className="mt-3 text-sm">
                   Pickup: <strong>{formatDateLong(day.date)}</strong> at <strong>{formatTime12(slot)}</strong>
                 </p>
+                <p className="mt-1 text-sm text-muted" data-testid="pickup-note">{BUSINESS.pickupPublicNote}</p>
                 {config.topperText && config.decorations.includes("dec-topper") && <p className="mt-1 text-sm">Topper: {config.topperText}</p>}
               </div>
               {of("addon").length > 0 && (
@@ -572,6 +574,9 @@ export function Builder({ items, settings, today, cancelled }: Props) {
               finish={config.finish}
               decorations={config.decorations}
               topperText={config.topperText}
+              flavour={config.flavour || undefined}
+              extras={config.extras}
+              addons={config.addons ?? []}
               className="mx-auto w-full max-w-[260px]"
             />
             <p className="mt-2 text-center text-xs text-muted">Illustration only. Emily will confirm the final design.</p>

@@ -11,7 +11,12 @@ export default async function ClassesAdmin() {
   await requireAdmin();
   const repo = await getRepo();
   const today = todayInBusinessTz();
-  const [rows, types, requests] = await Promise.all([sessionsWithTypes(repo, today, { includeCancelled: true }), repo.listClassTypes(), repo.listPrivateRequests()]);
+  const [rows, types, requests, interest] = await Promise.all([
+    sessionsWithTypes(repo, today, { includeCancelled: true }),
+    repo.listClassTypes(),
+    repo.listPrivateRequests(),
+    repo.listClassInterest({ pendingOnly: true }),
+  ]);
   const waiting = requests.filter((r) => r.status === "requested").length;
   return (
     <div className="grid gap-6">
@@ -51,6 +56,36 @@ export default async function ClassesAdmin() {
               </li>
             ))}
           </ul>
+        )}
+      </section>
+      <section className="card p-5" data-testid="class-interest">
+        <h2 className="font-serif text-xl">Waiting for a date</h2>
+        <p className="text-sm text-muted">People who registered interest. When you add a date for a class, they&apos;re all emailed a link to book.</p>
+        {interest.length === 0 ? (
+          <p className="mt-2 text-sm text-muted">Nobody is waiting right now.</p>
+        ) : (
+          <div className="mt-3 grid gap-4">
+            {types
+              .map((t) => ({ t, people: interest.filter((i) => i.classTypeId === t.id) }))
+              .filter((x) => x.people.length > 0)
+              .map(({ t, people }) => (
+                <div key={t.id} data-testid={`interest-${t.id}`}>
+                  <p className="font-semibold">
+                    {t.name}: {people.length} waiting, {people.reduce((n, p) => n + p.seats, 0)} seats
+                  </p>
+                  <ul className="mt-1 divide-y divide-line text-sm">
+                    {people.map((p) => (
+                      <li key={p.id} className="flex flex-wrap justify-between gap-2 py-1.5">
+                        <span>
+                          {p.name} ({p.email}), {p.seats} {p.seats === 1 ? "seat" : "seats"}
+                        </span>
+                        {p.preferred && <span className="text-muted">{p.preferred}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </div>
         )}
       </section>
       <SeriesForm types={types.map((t) => ({ id: t.id, name: t.name, defaultSeats: t.defaultSeats }))} />

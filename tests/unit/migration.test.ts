@@ -56,8 +56,10 @@ describe("database migration", () => {
       "automations",
       "booking_message_log",
       "box_orders",
+      "calendar_sync",
       "catalogue_items",
       "class_bookings",
+      "class_interest",
       "class_passes",
       "class_photos",
       "class_sessions",
@@ -773,5 +775,38 @@ describe("gaps migration (fewer private guests, refund ids, photo opt-out)", () 
     await insertOrder(id, "hash-photo-1");
     expect((await db.query<{ p: boolean }>("select photo_opt_out as p from orders where id = $1", [id])).rows[0].p).toBe(false);
     await expect(db.query("update private_guests set status = 'gone' where request_id = $1", [REQ])).rejects.toThrow();
+  });
+});
+
+describe("classes and calendar migration (class interest, Google Calendar days off)", () => {
+  it("keeps class interest and the calendar settings away from customers", async () => {
+    await db.query("insert into class_interest (id, class_type_id, name, email, preferred, seats) values ($1, 'class-florals', 'Ann', 'ann@example.com', 'Sat pm', 2)", [
+      "e0000000-0000-4000-8000-000000000001",
+    ]);
+    await db.exec("set role anon");
+    for (const t of ["class_interest", "calendar_sync"]) {
+      const res = await db.query(`select * from ${t}`);
+      expect(res.rows, t).toHaveLength(0);
+    }
+    await db.exec("reset role");
+    const own = await db.query<{ n: number }>("select count(*)::int as n from calendar_sync");
+    expect(own.rows[0].n).toBe(1);
+  });
+
+  it("checks seats and the class it belongs to", async () => {
+    await expect(
+      db.query("insert into class_interest (id, class_type_id, name, email, seats) values ($1, 'class-florals', 'Bo', 'bo@example.com', 0)", ["e0000000-0000-4000-8000-000000000002"]),
+    ).rejects.toThrow();
+    await expect(
+      db.query("insert into class_interest (id, class_type_id, name, email, seats) values ($1, 'no-such-class', 'Bo', 'bo@example.com', 1)", ["e0000000-0000-4000-8000-000000000003"]),
+    ).rejects.toThrow();
+  });
+
+  it("marks days off as manual unless they came from Google Calendar", async () => {
+    await db.query("insert into days_off (date, note) values ('2027-01-04', 'Hand set')");
+    await db.query("insert into days_off (date, note, source) values ('2027-01-05', 'Away', 'google')");
+    const res = await db.query<{ date: string; source: string }>("select to_char(date, 'YYYY-MM-DD') as date, source from days_off where date in ('2027-01-04','2027-01-05') order by date");
+    expect(res.rows.map((r) => r.source)).toEqual(["manual", "google"]);
+    await expect(db.query("insert into days_off (date, source) values ('2027-01-06', 'outlook')")).rejects.toThrow();
   });
 });

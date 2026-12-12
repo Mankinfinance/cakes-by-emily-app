@@ -23,6 +23,15 @@ export function linkToken(purpose: "review" | "corporate" | "booking" | "share" 
   return createHmac("sha256", secret()).update(`${purpose}:${id}`).digest("base64url");
 }
 
+/**
+ * The private Google Calendar feed link. Derived from the secret and a version
+ * number, so nothing secret is stored and "Reset link" (a new version) stops the
+ * old link working at once.
+ */
+export function calendarToken(version: number): string {
+  return createHmac("sha256", secret()).update(`calendar-feed:${version}`).digest("base64url");
+}
+
 /** Private link for a seasonal box order. */
 export function boxToken(boxOrderId: string): string {
   return createHmac("sha256", secret()).update(`box:${boxOrderId}`).digest("base64url");

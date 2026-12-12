@@ -9,7 +9,9 @@ import type {
   Automation,
   AutomationKey,
   BoxOrder,
+  CalendarSync,
   ClassBooking,
+  ClassInterest,
   ClassPass,
   ClassPhoto,
   ClassSession,
@@ -60,6 +62,20 @@ function check<T>(res: { data: T; error: { message: string } | null }): T {
 }
 
 type Row = Record<string, unknown>;
+
+function toInterest(r: Row): ClassInterest {
+  return {
+    id: r.id as string,
+    classTypeId: r.class_type_id as string,
+    name: r.name as string,
+    email: r.email as string,
+    preferred: r.preferred as string,
+    seats: r.seats as number,
+    notifiedAt: (r.notified_at as string | null) ?? null,
+    notifiedSessionId: (r.notified_session_id as string | null) ?? null,
+    createdAt: r.created_at as string,
+  };
+}
 
 function toItem(r: Row): CatalogueItem {
   return {
@@ -492,10 +508,66 @@ export const supabaseRepository: Repository = {
   },
   async listDaysOff() {
     const rows = check(await db().from("days_off").select("*").order("date")) as Row[];
-    return rows.map((r) => ({ date: r.date as string, note: r.note as string }));
+    return rows.map((r) => ({ date: r.date as string, note: r.note as string, source: (r.source as "manual" | "google") ?? "manual" }));
   },
   async addDayOff(day) {
-    check(await db().from("days_off").upsert({ date: day.date, note: day.note }));
+    check(await db().from("days_off").upsert({ date: day.date, note: day.note, source: "manual" }));
+  },
+  async replaceSyncedDaysOff(days) {
+    check(await db().from("days_off").delete().eq("source", "google"));
+    const manual = new Set((check(await db().from("days_off").select("date")) as Row[]).map((r) => r.date as string));
+    const rows = new Map<string, Row>();
+    for (const d of days) if (!manual.has(d.date) && !rows.has(d.date)) rows.set(d.date, { date: d.date, note: d.note.slice(0, 200), source: "google" });
+    if (rows.size) check(await db().from("days_off").upsert([...rows.values()], { onConflict: "date", ignoreDuplicates: true }));
+  },
+  async getCalendarSync() {
+    const r = check(await db().from("calendar_sync").select("*").eq("id", 1).maybeSingle()) as Row | null;
+    return {
+      feedVersion: (r?.feed_version as number) ?? 1,
+      googleIcsUrl: (r?.google_ics_url as string) ?? "",
+      busyKeywords: (r?.busy_keywords as string) ?? "busy, off, away, holiday",
+      lastSyncAt: (r?.last_sync_at as string | null) ?? null,
+      lastSyncCount: (r?.last_sync_count as number) ?? 0,
+      lastSyncError: (r?.last_sync_error as string) ?? "",
+    };
+  },
+  async saveCalendarSync(patch) {
+    const cols: Record<keyof CalendarSync, string> = {
+      feedVersion: "feed_version",
+      googleIcsUrl: "google_ics_url",
+      busyKeywords: "busy_keywords",
+      lastSyncAt: "last_sync_at",
+      lastSyncCount: "last_sync_count",
+      lastSyncError: "last_sync_error",
+    };
+    const row: Row = { id: 1, updated_at: new Date().toISOString() };
+    for (const [k, v] of Object.entries(patch)) row[cols[k as keyof CalendarSync]] = v;
+    check(await db().from("calendar_sync").upsert(row));
+  },
+  async addClassInterest(i) {
+    const r = check(
+      await db()
+        .from("class_interest")
+        .insert({ id: i.id, class_type_id: i.classTypeId, name: i.name, email: i.email, preferred: i.preferred, seats: i.seats })
+        .select("*")
+        .single(),
+    ) as Row;
+    return toInterest(r);
+  },
+  async listClassInterest(opts) {
+    let q = db().from("class_interest").select("*").order("created_at");
+    if (opts?.classTypeId) q = q.eq("class_type_id", opts.classTypeId);
+    if (opts?.pendingOnly) q = q.is("notified_at", null);
+    return (check(await q) as Row[]).map(toInterest);
+  },
+  async claimInterestNotice(id, sessionId) {
+    const rows = check(
+      await db().from("class_interest").update({ notified_at: new Date().toISOString(), notified_session_id: sessionId }).eq("id", id).is("notified_at", null).select("id"),
+    ) as Row[];
+    return rows.length === 1;
+  },
+  async releaseInterestNotice(id) {
+    check(await db().from("class_interest").update({ notified_at: null, notified_session_id: null }).eq("id", id));
   },
   async removeDayOff(date) {
     check(await db().from("days_off").delete().eq("date", date));

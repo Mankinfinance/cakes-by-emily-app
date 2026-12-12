@@ -6,6 +6,16 @@ import { boxStatus } from "@/lib/domain/boxes";
 import { slotTimes } from "@/lib/domain/availability";
 import { todayInBusinessTz } from "@/lib/domain/dates";
 import { BoxOrderForm } from "./BoxOrderForm";
+import { galleryPhoto } from "@/lib/gallery";
+
+/** A gallery photo for a box with no uploaded photo, picked by its name. */
+function fallbackPhoto(name: string): string {
+  const n = name.toLowerCase();
+  if (n.includes("teacher") || n.includes("christmas") || n.includes("cookie")) return galleryPhoto("teacher-cookies");
+  if (n.includes("mother")) return galleryPhoto("smash-heart");
+  if (n.includes("brownie")) return galleryPhoto("brownies");
+  return galleryPhoto("wedding-cookies");
+}
 
 export const metadata: Metadata = { title: "Seasonal boxes" };
 
@@ -18,6 +28,7 @@ export default async function BoxesPage({ searchParams }: PageProps<"/boxes">) {
     .filter((b) => b.visible)
     .map((b) => ({ box: b, status: boxStatus(b, today) }))
     .filter((x) => x.status.state !== "closed");
+  const photos = await Promise.all(shown.map(({ box }) => (box.photoPath ? repo.mediaUrl(box.photoPath) : Promise.resolve(null))));
   const { cancelled } = await searchParams;
   return (
     <>
@@ -30,9 +41,10 @@ export default async function BoxesPage({ searchParams }: PageProps<"/boxes">) {
           <p className="mt-8 text-muted">No boxes are open right now. Follow along on Instagram for the next one.</p>
         ) : (
           <div className="mt-6 grid gap-6 md:grid-cols-2" data-testid="boxes">
-            {shown.map(({ box, status }) => (
+            {shown.map(({ box, status }, i) => (
               <BoxOrderForm
                 key={box.id}
+                photoUrl={photos[i] ?? fallbackPhoto(box.name)}
                 box={box}
                 status={status}
                 today={today}

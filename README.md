@@ -243,6 +243,17 @@ It refuses to run unless the key starts with `sk_test_` and `SMOKE_CONFIRM=yes`.
 
 **New setting:** `legalDraftBanner` (default on). **New migration:** `supabase/migrations/20261113000000_gaps.sql`. Run it after the phase 5 one, then re-run `seed.sql`.
 
+## Classes that book, and Google Calendar
+
+**Classes.** Every class card on `/classes` opens its own page (`/classes/type/<id>`) with a photo, the details and its upcoming dates, each with a Book button into the normal booking. A class with no dates shows **Register your interest** (name, email, preferred times, seats) and a link to book a private class. Emily sees who is waiting under **Classes, Waiting for a date**. When she adds a date for that class, everyone waiting gets one email with a link to book.
+
+**Google Calendar** (admin, **Google Calendar**). No Google sign-in is needed; it works both ways:
+
+1. **Orders and classes in her calendar.** Copy the private link on that page, then in Google Calendar on a computer: **Other calendars, +, From URL**, paste, **Add calendar**. Paid cake pickups, classes, seasonal boxes and corporate orders show as "Layered orders", with first names only and allergies flagged. Google refreshes subscribed calendars every few hours. Anyone with the link can see the pickups, so keep it private; **Reset link** makes a new one and the old one stops working at once. The link is derived from `ORDER_LINK_SECRET` and a version number, so nothing secret is stored.
+2. **Busy days from her calendar.** In Google Calendar: **Settings**, click her calendar, **Integrate calendar**, copy **Secret address in iCal format**, and paste it on the admin page. All-day events whose title has one of her words (default: busy, off, away, holiday) close those dates for new orders, for the next 120 days. It syncs every morning with the reminders job, or with **Sync now**. Synced days show under Settings, Days off, marked "From Google Calendar"; a re-sync only replaces those, never the days she set by hand. Only `https://calendar.google.com/` addresses are accepted, and the address is never shown on public pages.
+
+Database: run `supabase/migrations/20261114000000_classes_calendar.sql` after the gaps migration. No new environment variables.
+
 ## First live test
 
 Do this in **Stripe test mode** before switching to live payments.

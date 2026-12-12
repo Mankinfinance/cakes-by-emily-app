@@ -6,10 +6,13 @@ export const BUSINESS = {
   shortName: "Layered",
   business: "Cakes by Emily",
   instagram: "_cakes_by_emily_",
-  suburb: "Grasmere",
-  tagline: "Custom celebration cakes, made in Grasmere",
+  /** The public area name. The real address is only ever sent after payment (PICKUP_DETAILS). */
+  suburb: "Camden",
+  tagline: "Custom celebration cakes, made in Camden",
   /** Shown in pickup emails only. Emily sets the real text in PICKUP_DETAILS. */
   pickupDetailsPlaceholder: "[Emily to add pickup address and parking note]",
+  /** Shown wherever pickup is mentioned before an order is paid. */
+  pickupPublicNote: "Pickup in Camden. The exact address is sent once your order is confirmed.",
 } as const;
 
 export function siteUrl(fallbackOrigin?: string): string {

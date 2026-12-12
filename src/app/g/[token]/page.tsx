@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/config";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export default async function GuestJoinPage({ params }: PageProps<"/g/[token]">)
           Join {organiser}&apos;s class: add your details and pay your share
         </h1>
         <p className="mt-1 text-muted">
-          Private {r.packageName} class, {formatDateLong(r.preferredDate)} at {formatTime12(r.preferredTime)}, Grasmere.
+          Private {r.packageName} class, {formatDateLong(r.preferredDate)} at {formatTime12(r.preferredTime)}, {BUSINESS.suburb}.
         </p>
         {open === 0 ? (
           <p className="card mt-6 p-5">All {r.guests} places already have a guest. Please check with {organiser}.</p>

@@ -7,7 +7,7 @@ import type { PrivateGuest } from "@/lib/domain/types";
 const ctx = {
   businessName: "Cakes by Emily",
   siteName: "Layered by Cakes by Emily",
-  suburb: "Grasmere",
+  suburb: "Camden",
   instagram: "_cakes_by_emily_",
   classMinGuests: 4,
   privateDepositCents: 15000,

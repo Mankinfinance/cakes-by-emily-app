@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/config";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export default async function BookClassPage({ params }: PageProps<"/classes/[ses
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
         <h1 className="font-serif text-3xl">{type.name}</h1>
         <p className="mt-1 text-muted">
-          {sessionLabel(session)}, Grasmere &middot; {type.level} &middot; {type.ageNote}
+          {sessionLabel(session)}, {BUSINESS.suburb} &middot; {type.level} &middot; {type.ageNote}
         </p>
         <BookingForm
           sessionId={session.id}

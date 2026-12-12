@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/config";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -65,7 +66,7 @@ export default async function OrderStatusPage({ params, searchParams }: PageProp
         <p className="text-sm text-muted">Order {order.reference}</p>
         <h1 className="font-serif text-3xl">Your cake&apos;s journey</h1>
         <p className="mt-1 text-muted">
-          Pickup {formatDateLong(order.pickupDate)} at {formatTime12(order.pickupSlot)}, Grasmere
+          Pickup {formatDateLong(order.pickupDate)} at {formatTime12(order.pickupSlot)}, {BUSINESS.suburb}
         </p>
 
         {sketch && (

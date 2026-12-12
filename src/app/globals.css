@@ -9,6 +9,8 @@
   --color-rose: #b4506e;
   --color-rose-dark: #96405a;
   --color-gold: #b8955a;
+  --color-gold-bright: #c9a24f;
+  --color-blush-logo: #f2c4ce;
   --color-line: #eadfdb;
   --color-muted: #75636b;
   --font-serif: var(--font-bodoni), Georgia, serif;
@@ -59,6 +61,14 @@ body {
 }
 .btn-ghost:hover {
   border-color: var(--color-rose);
+}
+
+/* Small letter-spaced label above section headings, echoing "cakes by emily". */
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-rose);
 }
 
 .card {

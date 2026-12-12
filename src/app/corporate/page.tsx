@@ -17,7 +17,7 @@ export default async function CorporatePage({ searchParams }: PageProps<"/corpor
       <SiteHeader />
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10">
         <h1 className="font-serif text-3xl">Corporate orders</h1>
-        <p className="mt-1 text-muted">Iced cookies and cupcakes with your logo, for launches, thank-yous and team celebrations. Prices are samples.</p>
+        <p className="mt-1 text-muted">Iced cookies and cupcakes with your logo, for launches, thank-yous and team celebrations.</p>
         {cancelled === "1" && <p className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm">Payment was cancelled, so nothing was ordered.</p>}
         <CorporateForm
           packages={packages.filter((p) => p.visible)}

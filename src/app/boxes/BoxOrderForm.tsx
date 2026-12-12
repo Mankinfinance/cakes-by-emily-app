@@ -14,9 +14,11 @@ interface Props {
   slots: string[];
   closedWeekdays: number[];
   daysOff: string[];
+  /** Emily's uploaded photo (signed URL) or a matching gallery photo. */
+  photoUrl?: string | null;
 }
 
-export function BoxOrderForm({ box, status, today, slots, closedWeekdays, daysOff }: Props) {
+export function BoxOrderForm({ box, status, today, slots, closedWeekdays, daysOff, photoUrl }: Props) {
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ quantity: 1, pickupDate: "", pickupSlot: "", customerName: "", email: "", phone: "", marketingOptIn: false, acceptTerms: false, voucherCode: "" });
   const [busy, setBusy] = useState(false);
@@ -41,7 +43,12 @@ export function BoxOrderForm({ box, status, today, slots, closedWeekdays, daysOf
   }
 
   return (
-    <article className="card p-5" data-testid={`box-${box.name}`}>
+    <article className="card overflow-hidden" data-testid={`box-${box.name}`}>
+      {photoUrl && (
+        // eslint-disable-next-line @next/next/no-img-element -- may be a short-lived signed URL
+        <img src={photoUrl} alt={box.name} className="h-56 w-full object-cover" data-testid="box-photo" />
+      )}
+      <div className="p-5">
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-serif text-2xl">{box.name}</h2>
         <p className="text-lg font-semibold">{formatAud(box.priceCents)}</p>
@@ -109,6 +116,7 @@ export function BoxOrderForm({ box, status, today, slots, closedWeekdays, daysOf
           {error && <p className="text-sm text-rose-dark" role="alert" data-testid="box-error">{error}</p>}
         </div>
       )}
+      </div>
     </article>
   );
 }

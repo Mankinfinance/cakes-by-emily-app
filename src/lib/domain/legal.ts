@@ -132,7 +132,7 @@ export function termsDocument(s: LegalSettings, c: LegalContext): LegalDocument 
           `Class seats are paid in full when booking. Private group bookings need a deposit of ${formatAud(c.privateDepositCents)}${c.kidsDepositCents != null ? ` (${formatAud(c.kidsDepositCents)} for kids' parties)` : ""}, with the balance shared between guests or paid by the organiser by ${days(s.splitDueDays)} before the class.`,
           `Cancelling a class booking: ${days(s.classFullRefundDays)} or more before, full refund;${classCreditTo >= s.classCreditDays ? ` ${s.classCreditDays} to ${days(classCreditTo)} before, credit;` : ""} less than ${days(s.classCreditDays)} before, no refund.`,
           `A class needs at least ${c.classMinGuests} guests to run. If we cancel a class, you will get a full refund, including any credit or pass used.`,
-          "Adult Cake & Sip classes are BYO drinks, for guests aged 18 and over. Please drink responsibly. We may refuse service to anyone who is intoxicated. [Emily to confirm BYO arrangements meet any local requirements.]",
+          "Adult Cake & Sip classes include wine and are for guests aged 18 and over. Please drink responsibly. We may refuse service to anyone who is intoxicated. [Emily to confirm the liquor licensing requirements for serving wine at classes.]",
           "Children in kids' classes must be accompanied by a parent or guardian, who stays for the class.",
         ],
       },
@@ -140,7 +140,7 @@ export function termsDocument(s: LegalSettings, c: LegalContext): LegalDocument 
         heading: "8. Pickup, delivery and cake care",
         bullets: [
           "Please arrive within your 30-minute pickup window. If you are running late, message us. Cakes not collected on the day may not be available later.",
-          `Pickup is from our studio in ${c.suburb}. The address is sent with your booking.`,
+          `Pickup is from our studio in ${c.suburb}. The exact address is sent once your order is confirmed and paid.`,
           "[Delivery: Emily to confirm whether she delivers, the area and the fee.]",
           "Once a cake leaves our hands, transport and storage are your responsibility. Keep it flat in a cool car (not on a seat), out of direct sun, and refrigerate or store as advised on your care card. Tiered cakes may contain supports and dowels that must be removed before serving. [Emily to add any non-edible decorations note.]",
         ],

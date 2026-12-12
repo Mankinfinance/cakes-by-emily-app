@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/config";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -32,7 +33,7 @@ export default async function TicketPage({ params, searchParams }: PageProps<"/t
           <div className="bg-plum p-5 text-white">
             <p className="text-xs uppercase tracking-widest opacity-80">Ticket {booking.reference}</p>
             <h1 className="mt-1 font-serif text-2xl">{type.name}</h1>
-            <p className="opacity-90">{sessionLabel(session)}, Grasmere</p>
+            <p className="opacity-90">{sessionLabel(session)}, {BUSINESS.suburb}</p>
           </div>
           <div className="p-5 text-sm">
             <p className="text-lg font-semibold" data-testid="ticket-status">
