@@ -73,3 +73,13 @@ test("the cake preview follows every choice", async ({ page }) => {
   await expect(preview(page)).toHaveAttribute("data-flavour", "fl-gf-vanilla");
   await expect(preview(page)).toHaveAttribute("data-colour", "#6B4434");
 });
+
+test("pages say Camden, never the street or Grasmere", async ({ page }) => {
+  for (const path of ["/", "/order", "/classes", "/terms", "/privacy"]) {
+    await page.goto(path);
+    const html = await page.content();
+    expect(html, path).not.toContain("Grasmere");
+  }
+  await page.goto("/");
+  await expect(page.locator("footer")).toContainText("Camden");
+});

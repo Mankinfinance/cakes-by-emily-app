@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/config";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -34,7 +35,7 @@ export default async function GuestPage({ params, searchParams }: PageProps<"/g/
         {paid === "1" && g.status === "open" && <p className="mb-4 rounded-xl bg-blush px-4 py-3 text-sm" role="status">Thank you! We&apos;re confirming your payment with Stripe. Refresh in a moment.</p>}
         <h1 className="font-serif text-3xl">Hi {g.name.split(" ")[0] || "there"}!</h1>
         <p className="mt-1 text-muted">
-          {r.contactName.split(" ")[0]}&apos;s private {r.packageName} class, {formatDateLong(r.preferredDate)} at {formatTime12(r.preferredTime)}, Grasmere.
+          {r.contactName.split(" ")[0]}&apos;s private {r.packageName} class, {formatDateLong(r.preferredDate)} at {formatTime12(r.preferredTime)}, {BUSINESS.suburb}.
         </p>
         <section className="card mt-6 p-5 text-sm">
           <p>Your details are saved. Keep this page&apos;s link to come back to it.</p>

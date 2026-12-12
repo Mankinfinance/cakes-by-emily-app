@@ -108,7 +108,7 @@ describe("classes", () => {
   });
 
   it("writes a valid calendar file in Sydney time", () => {
-    const ics = classIcs({ uid: "b1@x", title: "Florals, BYO", date: "2026-11-21", startTime: "14:00", durationMinutes: 150, location: "Grasmere NSW", description: "2 seats", stamp: new Date("2026-11-08T00:00:00Z") });
+    const ics = classIcs({ uid: "b1@x", title: "Florals, BYO", date: "2026-11-21", startTime: "14:00", durationMinutes: 150, location: "Camden NSW", description: "2 seats", stamp: new Date("2026-11-08T00:00:00Z") });
     expect(ics).toContain("BEGIN:VCALENDAR\r\n");
     expect(ics).toContain("DTSTART;TZID=Australia/Sydney:20261121T140000");
     expect(ics).toContain("DTEND;TZID=Australia/Sydney:20261121T163000");

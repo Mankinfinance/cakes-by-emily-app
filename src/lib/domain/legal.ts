@@ -140,7 +140,7 @@ export function termsDocument(s: LegalSettings, c: LegalContext): LegalDocument 
         heading: "8. Pickup, delivery and cake care",
         bullets: [
           "Please arrive within your 30-minute pickup window. If you are running late, message us. Cakes not collected on the day may not be available later.",
-          `Pickup is from our studio in ${c.suburb}. The address is sent with your booking.`,
+          `Pickup is from our studio in ${c.suburb}. The exact address is sent once your order is confirmed and paid.`,
           "[Delivery: Emily to confirm whether she delivers, the area and the fee.]",
           "Once a cake leaves our hands, transport and storage are your responsibility. Keep it flat in a cool car (not on a seat), out of direct sun, and refrigerate or store as advised on your care card. Tiered cakes may contain supports and dowels that must be removed before serving. [Emily to add any non-edible decorations note.]",
         ],

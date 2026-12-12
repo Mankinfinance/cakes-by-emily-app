@@ -428,7 +428,7 @@ export function standReturnEmail(o: Order, link: string): Email {
     subject: "Reminder: please return the cake stand",
     ...render(
       [
-        `Hi ${firstName(o)}, I hope the celebration was wonderful! Just a reminder to drop the cake stand back to Grasmere so I can refund your bond.`,
+        `Hi ${firstName(o)}, I hope the celebration was wonderful! Just a reminder to drop the cake stand back to me so I can refund your bond.`,
         "Reply to this email to arrange a time.",
       ],
       { href: link, label: "View your order" },
