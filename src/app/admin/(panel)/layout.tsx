@@ -55,6 +55,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
             <Link className="rounded-full px-3 py-1.5 hover:bg-blush" href="/admin/catalogue">
               Prices and menu
             </Link>
+            <Link className="rounded-full px-3 py-1.5 hover:bg-blush" href="/admin/calendar">
+              Google Calendar
+            </Link>
             <Link className="rounded-full px-3 py-1.5 hover:bg-blush" href="/admin/settings">
               Settings
             </Link>

@@ -8,6 +8,9 @@ import { summarise } from "../domain/snapshot";
 import { todayInBusinessTz } from "../domain/dates";
 import type {
   Automation,
+  CalendarSync,
+  ClassInterest,
+  DayOff,
   BoxOrder,
   ClassBooking,
   ClassPass,
@@ -52,7 +55,9 @@ interface Redemption {
 interface Store {
   catalogue: typeof SAMPLE_CATALOGUE;
   settings: typeof SAMPLE_SETTINGS;
-  daysOff: { date: string; note: string }[];
+  daysOff: DayOff[];
+  classInterest: ClassInterest[];
+  calendarSync: CalendarSync;
   peakDates: typeof SAMPLE_PEAK_DATES;
   orders: Order[];
   payments: Payment[];
@@ -90,6 +95,8 @@ function freshStore(): Store {
     catalogue: structuredClone(SAMPLE_CATALOGUE),
     settings: structuredClone(SAMPLE_SETTINGS),
     daysOff: [],
+    classInterest: [],
+    calendarSync: { feedVersion: 1, googleIcsUrl: "", busyKeywords: "busy, off, away, holiday", lastSyncAt: null, lastSyncCount: 0, lastSyncError: "" },
     peakDates: structuredClone(SAMPLE_PEAK_DATES),
     orders: [],
     payments: [],
@@ -181,7 +188,48 @@ export const memoryRepository: Repository = {
   },
   async addDayOff(day) {
     const s = store();
-    s.daysOff = s.daysOff.filter((d) => d.date !== day.date).concat(day);
+    s.daysOff = s.daysOff.filter((d) => d.date !== day.date).concat({ ...day, source: "manual" });
+  },
+  async replaceSyncedDaysOff(days) {
+    const s = store();
+    const manual = s.daysOff.filter((d) => (d.source ?? "manual") === "manual");
+    const taken = new Set(manual.map((d) => d.date));
+    const synced = new Map<string, DayOff>();
+    for (const d of days) if (!taken.has(d.date) && !synced.has(d.date)) synced.set(d.date, { date: d.date, note: d.note, source: "google" });
+    s.daysOff = [...manual, ...synced.values()];
+  },
+  async getCalendarSync() {
+    return clone(store().calendarSync);
+  },
+  async saveCalendarSync(patch) {
+    const s = store();
+    s.calendarSync = { ...s.calendarSync, ...clone(patch) };
+  },
+  async addClassInterest(i) {
+    const row: ClassInterest = { ...clone(i), notifiedAt: null, notifiedSessionId: null, createdAt: stamp() };
+    store().classInterest.push(row);
+    return clone(row);
+  },
+  async listClassInterest(opts) {
+    return clone(
+      store()
+        .classInterest.filter((i) => (!opts?.classTypeId || i.classTypeId === opts.classTypeId) && (!opts?.pendingOnly || !i.notifiedAt))
+        .sort(byCreated),
+    );
+  },
+  async claimInterestNotice(id, sessionId) {
+    const row = store().classInterest.find((i) => i.id === id);
+    if (!row || row.notifiedAt) return false;
+    row.notifiedAt = stamp();
+    row.notifiedSessionId = sessionId;
+    return true;
+  },
+  async releaseInterestNotice(id) {
+    const row = store().classInterest.find((i) => i.id === id);
+    if (row) {
+      row.notifiedAt = null;
+      row.notifiedSessionId = null;
+    }
   },
   async removeDayOff(date) {
     const s = store();

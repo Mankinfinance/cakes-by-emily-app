@@ -6,7 +6,9 @@ import type {
   Automation,
   BoxOrder,
   CatalogueItem,
+  CalendarSync,
   ClassBooking,
+  ClassInterest,
   ClassPass,
   ClassPhoto,
   ClassSession,
@@ -105,6 +107,18 @@ export interface Repository {
   listDaysOff(): Promise<DayOff[]>;
   addDayOff(day: DayOff): Promise<void>;
   removeDayOff(date: string): Promise<void>;
+  /** Swap every Google Calendar day off for these. Days Emily set by hand are kept and win. */
+  replaceSyncedDaysOff(days: { date: string; note: string }[]): Promise<void>;
+  getCalendarSync(): Promise<CalendarSync>;
+  saveCalendarSync(patch: Partial<CalendarSync>): Promise<void>;
+
+  // Interest in classes with no dates yet
+  addClassInterest(i: Omit<ClassInterest, "createdAt" | "notifiedAt" | "notifiedSessionId">): Promise<ClassInterest>;
+  listClassInterest(opts?: { classTypeId?: string; pendingOnly?: boolean }): Promise<ClassInterest[]>;
+  /** Claim the "a date is open" email for this person. False if it was already sent. */
+  claimInterestNotice(id: string, sessionId: string): Promise<boolean>;
+  /** Undo a claim when the email failed, so the next run tries again. */
+  releaseInterestNotice(id: string): Promise<void>;
   listPeakDates(): Promise<PeakDate[]>;
   upsertPeakDate(peak: PeakDate): Promise<void>;
   removePeakDate(date: string): Promise<void>;

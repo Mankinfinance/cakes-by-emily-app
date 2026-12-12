@@ -1,6 +1,7 @@
 // Cake and Sip classes: pricing, seats, recurring sessions, private group
 // estimates and calendar (.ics) tickets.
 
+import { foldLine, icsEscape } from "./ical";
 import { addDays, formatDateLong, formatTime12, timeToMinutes, weekday } from "./dates";
 import type { ClassSession, ClassType, PrivatePackage } from "./types";
 
@@ -56,9 +57,6 @@ export function sessionLabel(s: Pick<ClassSession, "date" | "startTime">): strin
   return `${formatDateLong(s.date)} at ${formatTime12(s.startTime)}`;
 }
 
-function icsEscape(s: string): string {
-  return s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-}
 
 /** A calendar file for a booked class, in Sydney time. */
 export function classIcs(opts: { uid: string; title: string; date: string; startTime: string; durationMinutes: number; location: string; description: string; stamp: Date }): string {
@@ -84,8 +82,9 @@ export function classIcs(opts: { uid: string; title: string; date: string; start
     `DESCRIPTION:${icsEscape(opts.description)}`,
     "END:VEVENT",
     "END:VCALENDAR",
-    "",
-  ].join("\r\n");
+  ]
+    .map(foldLine)
+    .join("\r\n") + "\r\n";
 }
 
 // Phase 4 ---------------------------------------------------------------------

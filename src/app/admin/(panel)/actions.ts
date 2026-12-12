@@ -15,6 +15,9 @@ import { cancelCorporate } from "@/lib/services/corporate";
 import { AUTOMATION_KEYS } from "@/lib/domain/types";
 import { cancelWithTerms, sendForApproval } from "@/lib/services/changes";
 import { acceptPrivate, cancelBooking, cancelClass, cancelPrivate, createSeries, declinePrivate, previewSeries, setCheckIn } from "@/lib/services/classes";
+import { notifyInterest } from "@/lib/services/class-interest";
+import { calendarFetcher, feedUrl, resetFeed, saveGoogleCalendar, syncGoogleCalendar } from "@/lib/services/google-calendar";
+import { googleCalendarSchema } from "@/lib/validation";
 import { emailGallery, removeClassPhoto, uploadClassPhoto } from "@/lib/services/gallery";
 import { reduceGuests, reduceGuestsPreview } from "@/lib/services/private-reduce";
 import {
@@ -405,7 +408,9 @@ export async function seriesAction(input: unknown, create: boolean): Promise<Act
     const parsed = seriesSchema.parse(input);
     const dates = await previewSeries(repo, parsed);
     if (create) {
-      await createSeries({ repo }, parsed);
+      const created = await createSeries({ repo }, parsed);
+      // Tell everyone who registered interest in this class that a date is open.
+      await notifyInterest(await deps(), created);
       revalidatePath("/admin/classes");
       revalidatePath("/classes");
     }
@@ -566,4 +571,45 @@ export async function sendSetupTestEmailAction(): Promise<ActionResult<{ to: str
   const { sendSetupTestEmail } = await import("@/lib/services/setup");
   const r = await sendSetupTestEmail();
   return "error" in r ? { ok: false, error: r.error } : { ok: true, data: { to: r.to } };
+}
+
+// Google Calendar --------------------------------------------------------------------
+
+export async function resetCalendarFeedAction(): Promise<ActionResult<{ url: string }>> {
+  await requireAdmin();
+  try {
+    const d = await deps();
+    await resetFeed(d.repo);
+    revalidatePath("/admin/calendar");
+    return { ok: true, data: { url: await feedUrl(d.repo, d.baseUrl) } };
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export async function saveGoogleCalendarAction(input: unknown): Promise<ActionResult> {
+  await requireAdmin();
+  try {
+    const parsed = googleCalendarSchema.parse(input);
+    const repo = await getRepo();
+    await saveGoogleCalendar(repo, parsed.url, parsed.keywords);
+    revalidatePath("/admin/calendar");
+    return { ok: true };
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export async function syncGoogleCalendarAction(): Promise<ActionResult<{ count: number }>> {
+  await requireAdmin();
+  try {
+    const repo = await getRepo();
+    const r = await syncGoogleCalendar({ repo }, calendarFetcher());
+    revalidatePath("/admin/calendar");
+    revalidatePath("/admin/settings");
+    if (!r.ok) return { ok: false, error: r.error ?? "Could not sync." };
+    return { ok: true, data: { count: r.count } };
+  } catch (err) {
+    return fail(err);
+  }
 }

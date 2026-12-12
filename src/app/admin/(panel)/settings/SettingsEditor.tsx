@@ -237,9 +237,15 @@ export function SettingsEditor({ settings, daysOff, peaks }: { settings: Setting
                 <span>
                   {formatDateLong(d.date)} {d.note && <span className="text-muted">({d.note})</span>}
                 </span>
-                <button type="button" className="text-rose underline" onClick={() => run(() => removeDayOffAction(d.date), "Day off removed.")}>
-                  Remove
-                </button>
+                {d.source === "google" ? (
+                  <span className="rounded-full bg-blush px-2 py-0.5 text-xs" title="Change it in Google Calendar, then sync">
+                    From Google Calendar
+                  </span>
+                ) : (
+                  <button type="button" className="text-rose underline" onClick={() => run(() => removeDayOffAction(d.date), "Day off removed.")}>
+                    Remove
+                  </button>
+                )}
               </li>
             ))}
           </ul>

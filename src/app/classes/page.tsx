@@ -1,6 +1,8 @@
 import { BUSINESS } from "@/lib/config";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { classPhoto } from "@/lib/gallery";
 import { connection } from "next/server";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getRepo } from "@/lib/data";
@@ -29,23 +31,45 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
         </p>
         {cancelled === "1" && <p className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm">Payment was cancelled, so nothing was booked.</p>}
         <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {visibleTypes.map((t) => (
-            <article key={t.id} className="card p-5" data-testid={`type-${t.id}`}>
-              <p className="text-xs font-semibold uppercase tracking-wide text-rose">
-                {t.level} &middot; {t.ageNote}
-              </p>
-              <h2 className="mt-1 font-serif text-xl">{t.name}</h2>
-              <p className="mt-1 text-sm text-muted">{t.description}</p>
-              <p className="mt-2 font-semibold">
-                {formatAud(t.priceCents)} per person &middot; {Math.round(t.durationMinutes / 30) / 2} hours
-              </p>
-            </article>
-          ))}
+          {visibleTypes.map((t) => {
+            const upcoming = rows.filter((r) => r.type.id === t.id).length;
+            return (
+              <Link
+                key={t.id}
+                href={`/classes/type/${t.id}`}
+                className="card group flex flex-col overflow-hidden hover:border-rose"
+                data-testid={`type-${t.id}`}
+              >
+                <span className="relative block aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={classPhoto(t.id, t.name)}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </span>
+                <span className="flex flex-1 flex-col p-5">
+                  <span className="eyebrow !text-[0.62rem]">
+                    {t.level} · {t.ageNote}
+                  </span>
+                  <span className="mt-1 font-serif text-xl">{t.name}</span>
+                  <span className="mt-1 text-sm text-muted">{t.description}</span>
+                  <span className="mt-3 font-semibold">
+                    {formatAud(t.priceCents)} per person &middot; {Math.round(t.durationMinutes / 30) / 2} hours
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-rose">
+                    {upcoming > 0 ? `See ${upcoming} ${upcoming === 1 ? "date" : "dates"}` : "Register your interest"} &rarr;
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
 
         <h2 className="mt-10 font-serif text-2xl">Upcoming classes</h2>
         {rows.filter((r) => r.type.visible).length === 0 ? (
-          <p className="mt-2 text-muted">No classes are scheduled right now. Follow along on Instagram for new dates.</p>
+          <p className="mt-2 text-muted">No classes are scheduled right now. Tap a class above to register your interest, and you&apos;ll be first to hear when a date opens.</p>
         ) : (
           <ul className="mt-3 grid gap-3" data-testid="sessions">
             {rows

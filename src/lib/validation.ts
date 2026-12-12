@@ -373,3 +373,17 @@ export const passPurchaseSchema = z.object({
   buyerEmail: z.string().trim().toLowerCase().email("Please enter a valid email").max(120),
   acceptTerms: z.literal(true, { error: "Please accept the terms to continue" }),
 });
+
+export const classInterestSchema = z.object({
+  classTypeId: z.string().regex(/^[a-z0-9-]{1,60}$/),
+  name: personFields.customerName,
+  email: personFields.email,
+  preferred: z.string().trim().max(300).default(""),
+  seats: z.number().int().min(1).max(10),
+});
+export type ClassInterestRequest = z.infer<typeof classInterestSchema>;
+
+export const googleCalendarSchema = z.object({
+  url: z.string().trim().max(1000),
+  keywords: z.string().trim().max(300),
+});

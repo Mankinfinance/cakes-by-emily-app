@@ -161,6 +161,31 @@ export interface PeakDate {
 export interface DayOff {
   date: string; // YYYY-MM-DD
   note: string;
+  /** "google" = copied from Emily's Google Calendar; a re-sync replaces only those. */
+  source?: "manual" | "google";
+}
+
+/** Someone who would like a class that has no dates yet. */
+export interface ClassInterest {
+  id: string;
+  classTypeId: string;
+  name: string;
+  email: string;
+  preferred: string;
+  seats: number;
+  notifiedAt: string | null;
+  notifiedSessionId: string | null;
+  createdAt: string;
+}
+
+/** Private calendar settings: the feed link version and Emily's Google Calendar address. */
+export interface CalendarSync {
+  feedVersion: number;
+  googleIcsUrl: string;
+  busyKeywords: string;
+  lastSyncAt: string | null;
+  lastSyncCount: number;
+  lastSyncError: string;
 }
 
 export const STAGES = [

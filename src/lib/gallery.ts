@@ -38,3 +38,16 @@ export const GALLERY: GalleryItem[] = [
 ];
 
 export const galleryPhoto = (file: string) => `/gallery/${file}.jpg`;
+
+/** Default photos for each class until Emily adds her own class photos. */
+const CLASS_PHOTOS: Record<string, string> = {
+  "class-florals": "painted-pink",
+  "class-drip": "thirty-gold",
+  "class-kids": "teddy-stars",
+};
+
+export function classPhoto(classTypeId: string, name = ""): string {
+  const n = name.toLowerCase();
+  const file = CLASS_PHOTOS[classTypeId] ?? (n.includes("drip") ? "thirty-gold" : n.includes("kid") ? "teddy-stars" : "painted-pink");
+  return galleryPhoto(file);
+}

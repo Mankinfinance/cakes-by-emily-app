@@ -2,6 +2,7 @@
 // the daily housekeeping job. Refunds are never automatic: the outcome is
 // recorded on the order and Emily is told what to refund in Stripe.
 
+import { syncGoogleCalendar } from "./google-calendar";
 import { randomUUID } from "node:crypto";
 import { checkBooking } from "../domain/availability";
 import { daysBetween, formatDateLong, formatTime12, todayInBusinessTz } from "../domain/dates";
@@ -236,5 +237,8 @@ export async function runDaily(deps: LightDeps) {
   const classWaitlist = await expireClassOffers(deps);
   const messages = await runScheduledMessages(deps);
   const classMessages = await runClassMessages(deps);
-  return { released, waitlist, classWaitlist, messages, classMessages };
+  // Busy days from Emily's Google Calendar (only when she has saved its address).
+  const sync = await deps.repo.getCalendarSync();
+  const googleCalendar = sync.googleIcsUrl ? await syncGoogleCalendar(deps) : { ok: false, count: 0, error: "not set up" };
+  return { released, waitlist, classWaitlist, messages, classMessages, googleCalendar: { ok: googleCalendar.ok, count: googleCalendar.count } };
 }
