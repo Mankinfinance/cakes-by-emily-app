@@ -1,8 +1,10 @@
 // Switches for automated tests. They only work on the in-memory adapter,
-// which never holds real data, and are refused on a Vercel production deploy.
+// which never holds real data, and are refused on any production deploy.
+
+import { isProductionDeploy } from "./deploy-env";
 
 export function testRoutesEnabled(): boolean {
-  return process.env.DATA_ADAPTER === "memory" && process.env.VERCEL_ENV !== "production";
+  return process.env.DATA_ADAPTER === "memory" && !isProductionDeploy();
 }
 
 /** Lets Playwright sign in to /admin without Supabase. */

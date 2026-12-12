@@ -2,9 +2,10 @@ import { errorResponse, json, lightDeps } from "@/lib/http";
 import { runDaily } from "@/lib/services/changes";
 import { safeEqual } from "@/lib/services/tokens";
 
-// Vercel Cron calls this daily: releases abandoned checkouts, moves the waitlist
-// along and sends the scheduled automatic messages.
-// Vercel Cron calls it (see vercel.json) with "Authorization: Bearer <CRON_SECRET>".
+// Runs daily: releases abandoned checkouts, moves the waitlist along and sends
+// the scheduled automatic messages. On Netlify the scheduled function in
+// netlify/functions/daily-reminders.mts calls it; on Vercel, Vercel Cron does
+// (see vercel.json). Both send "Authorization: Bearer <CRON_SECRET>".
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   const auth = request.headers.get("authorization") ?? "";

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { backdateMemoryRecord, memoryRepository as repo, resetMemoryStore } from "@/lib/data/memory";
 import { slotAvailability } from "@/lib/services/calendar";
 import { releaseStale, runDaily } from "@/lib/services/changes";
@@ -40,6 +40,14 @@ const mailer: Mailer = {
 
 // 10am Sun 8 Nov 2026 in Sydney.
 const NOW = new Date("2026-11-07T23:00:00Z");
+
+// Pin the clock: these tests use fixed dates, and some services read the
+// current time directly (for example when holding a waitlist place).
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(NOW);
+});
+afterAll(() => vi.useRealTimers());
 const deps = { repo, payments: fakeGateway, mailer, baseUrl: "https://cakes.test", now: NOW };
 const at = (iso: string) => ({ ...deps, now: new Date(iso) });
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
